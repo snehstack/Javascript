@@ -33,7 +33,7 @@ let students = [
 
     {
         id: 103,
-        name: "Shivam",
+        name: "Sudhir",
         age: 28,
         course: "Software Development",
         marks: 69,
