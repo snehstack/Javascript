@@ -1,223 +1,253 @@
-
 let students = [
     {
         id: 101,
-        name: "Rahul",
+        name: "Jay",
         age: 20,
         course: "JavaScript",
-        marks: 78,
+        marks: 88,
 
-        displayDetails: function () {
-            console.log("Student Name: " + this.name);
+        studentsDetails: function () {
+            document.write(`<br> Student ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : ${this.id} <br>`);
+            document.write(`Student Name &nbsp;&nbsp;&nbsp;: ${this.name} <br>`);
+            document.write(`Student Age &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${this.age} <br>`);
+            document.write(`Student Course &nbsp;: ${this.course} <br>`);
+            document.write(`Student Marks &nbsp;&nbsp;: ${this.marks} <br><br>`);
         }
     },
 
     {
         id: 102,
-        name: "Priya",
-        age: 19,
-        course: "Web Development",
-        marks: 85,
+        name: "Dinesh",
+        age: 18,
+        course: "Web Devlopment",
+        marks: 65,
 
-        displayDetails: function () {
-            console.log("Student Name: " + this.name);
+        studentsDetails: function () {
+            document.write(`<br> Student ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : ${this.id} <br>`);
+            document.write(`Student Name &nbsp;&nbsp;&nbsp;: ${this.name} <br>`);
+            document.write(`Student Age &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${this.age} <br>`);
+            document.write(`Student Course &nbsp;: ${this.course} <br>`);
+            document.write(`Student Marks &nbsp;&nbsp;: ${this.marks} <br> <br>`);
         }
     },
 
     {
         id: 103,
-        name: "Amit",
-        age: 21,
-        course: "JavaScript",
-        marks: 62,
+        name: "Shivam",
+        age: 28,
+        course: "Software Development",
+        marks: 69,
 
-        displayDetails: function () {
-            console.log("Student Name: " + this.name);
+        studentsDetails: function () {
+            document.write(`<br> Student ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : ${this.id} <br>`);
+            document.write(`Student Name &nbsp;&nbsp;&nbsp;: ${this.name} <br>`);
+            document.write(`Student Age &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${this.age} <br>`);
+            document.write(`Student Course &nbsp;: ${this.course} <br>`);
+            document.write(`Student Marks &nbsp;&nbsp;: ${this.marks} <br><br>`);
         }
     }
 ];
 
-
-// 1. Add Student
+// 1. Add Student 
 
 function addStudent(id, name, age, course, marks) {
 
-    let exists = students.find(student => student.id === id);
+    //  Check Duplicate ID
 
-    if (exists) {
-        console.log("Student ID already exists!");
-    } else {
-
-        let newStudent = {
-            id: id,
-            name: name,
-            age: age,
-            course: course,
-            marks: marks,
-
-            displayDetails: function () {
-                console.log("Student Name: " + this.name);
-            }
-        };
-
-        students.push(newStudent);
-
-        console.log("Student Added Successfully!");
+    for (let student of students) {
+        if (student.id === id) {
+            document.write(`Duplicate ID`);
+            return;
+        }
     }
+
+    let newStudent = {
+        id: id,
+        name: name,
+        age: age,
+        course: course,
+        marks: marks,
+
+        studentsDetails: function () {
+            document.write(`<br> Student ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : ${this.id} <br>`);
+            document.write(`Student Name &nbsp;&nbsp;&nbsp;: ${this.name} <br>`);
+            document.write(`Student Age &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${this.age} <br>`);
+            document.write(`Student Course &nbsp;: ${this.course} <br>`);
+            document.write(`Student Marks &nbsp;&nbsp;: ${this.marks} <br><br>`);
+        }
+
+    };
+
+    students.push(newStudent);
+
+    document.write(`<br> Student Added Successfully! <br>`);
+}
+
+// 2. UPDATE STUDENT
+
+function updateStudent(id, name, course, marks) {
+    for (let student of students) {
+        if (student.id === id) {
+            student.name = name;
+            student.course = course;
+            student.marks = marks;
+
+            document.write(`<br> Student Updated Successfully! <br>`);
+            return;
+        }
+    }
+
+    document.write(`<br> Student Not Found! <br>`);
+
 }
 
 
-// 2. Update Student
-
-function updateStudent(id, newName, newCourse, newMarks) {
-
-    let student = students.find(student => student.id === id);
-
-    if (student) {
-
-        student.name = newName;
-        student.course = newCourse;
-        student.marks = newMarks;
-
-        console.log("Student Updated Successfully!");
-
-    } else {
-        console.log("Student Not Found!");
-    }
-}
-
-
-// 3. Delete Student
+// 3. DELETE STUDENT
 
 function deleteStudent(id) {
 
-    let index = students.findIndex(student => student.id === id);
+    for (let i = 0; i < students.length; i++) {
 
-    if (index !== -1) {
+        if (students[i].id === id) {
 
-        students.splice(index, 1);
+            students.splice(i, 1);
 
-        console.log("Student Deleted Successfully!");
-
-    } else {
-        console.log("Student Not Found!");
-    }
-}
-
-
-// 4. Display All Students (for...of loop)
-
-function displayStudents() {
-
-    console.log("----- All Students -----");
-
-    for (let student of students) {
-
-        console.log(student);
-    }
-}
-
-
-// 5. Display Object Details (for...in loop)
-
-function displayStudentDetails(id) {
-
-    let student = students.find(student => student.id === id);
-
-    if (student) {
-
-        console.log("----- Student Details -----");
-
-        for (let key in student) {
-
-            if (key !== "displayDetails") {
-                console.log(key + " : " + student[key]);
-            }
+            document.write(`<br> Student Deleted Successfully! <br>`);
+            return;
         }
 
-    } else {
-        console.log("Student Not Found!");
+    }
+    document.write("<br> Student Not Found! <br>");
+}
+
+// 4. Display Stdents
+
+function studentsDetails() {
+
+    document.write(`<br> ALL STUDENTS DETAILS <br>`);
+
+    for (let student of students) {
+        document.write(`------------------------ <br>`);
+        document.write(`ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:  ${student.id} <br>`);
+        document.write(`Name &nbsp;&nbsp;&nbsp;: ${student.name} <br>`);
+        document.write(`Age&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${student.age} <br>`);
+        document.write(`Course &nbsp;: ${student.course} <br>`);
+        document.write(`Marks &nbsp;&nbsp: ${student.marks} <br>`);
+
     }
 }
 
+// 5. DISPLAY OBJECT DETAILS
 
-// 6. Result Calculation
+function displayObjectDetails(id) {
 
-function checkResult() {
+    document.write(`<br> STUDENT OBJECT DETAILS <br>`);
+    document.write(`------------------------ <br>`);
 
-    console.log("----- Student Results -----");
+    for (let index in students) {
+        if (students[index].id === id) {
+            students[index].studentsDetails();
+            return;
+
+        }
+    }
+    document.write("Student Not Found!");
+}
+
+// 6. RESULT CALCULATION
+
+function calculateResult() {
+
+    document.write(`<br> STUDENT RESULTS <br>`);
+    document.write(`------------------------ <br>`);
 
     for (let student of students) {
 
         if (student.marks >= 35) {
 
-            console.log(student.name + " : Pass");
+            document.write(`${student.name} : Pass <br>`);
 
         } else {
 
-            console.log(student.name + " : Fail");
+            document.write(`${student.name} : Fail <br>`);
+
         }
     }
 }
 
-
 // 7. Find Topper
-
 function findTopper() {
-
-    if (students.length === 0) {
-        console.log("No Students Available!");
-        return;
-    }
 
     let topper = students[0];
 
     for (let student of students) {
 
         if (student.marks > topper.marks) {
-
             topper = student;
         }
     }
 
-    console.log("----- Topper -----");
+    document.write(`<br> STUDENT TOPPER <br>`);
+    document.write(`------------------------ <br>`);
 
-    console.log("Name: " + topper.name);
-    console.log("Marks: " + topper.marks);
+    document.write(`ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${topper.id} <br>`);
+    document.write(`Name &nbsp;&nbsp;&nbsp;: ${topper.name} <br>`);
+    document.write(`Age &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${topper.age} <br>`);
+    document.write(`Course &nbsp;: ${topper.course} <br>`);
+    document.write(`Marks &nbsp;&nbsp;: ${topper.marks} <br>`);
+
 }
 
+// 8. THIS KEYWORD
+// Calling Method Inside Student Object
 
-// 8. this Keyword
+function showStudentDetails(id) {
+    for (let student of students) {
 
-function displayStudentName(id) {
+        if (students.id === id) {
 
-    let student = students.find(student => student.id === id);
-
-    if (student) {
-
-        student.displayDetails();
-
-    } else {
-
-        console.log("Student Not Found!");
+            student.studentsDetails();
+            return;
+        }
     }
 }
 
+// document.write(students);
 
-// Function Calling
+document.write("===== STUDENT MANAGEMENT SYSTEM ===== <br>");
 
-addStudent(104, "Sneh", 21, "Full Stack Development", 90);
+// Display All Students
+studentsDetails();
 
-updateStudent(101, "Rahul Sharma", "JavaScript", 88);
+// Add New Student
+addStudent(104, "Sneh", 23, "Programmer", 90);
 
-deleteStudent(103);
+// Display All updated Students
+studentsDetails();
 
-displayStudents();
+// Update Student
+updateStudent(101, "Rahul Kumar", "JavaScript", 88);
 
-displayStudentDetails(102);
+// Display All updated Students
+studentsDetails();
 
-checkResult();
+// Delete Student
+deleteStudent(101);
 
+// Display All updated Students
+studentsDetails();
+
+// DISPLAY OBJECT DETAILS
+displayObjectDetails(103);
+
+// Calculate Pass / Fail
+calculateResult();
+
+// Find Topper
 findTopper();
 
-displayStudentName(104);
+// Display All updated Students
+studentsDetails();
+
+// Show Details Using this Keyword
+showStudentDetails(101);
