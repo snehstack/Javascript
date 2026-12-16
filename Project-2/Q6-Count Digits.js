@@ -1,3 +1,4 @@
+
 let num = +prompt("Enter any number:");
 
 let count = 0;
